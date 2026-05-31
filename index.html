@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Городская поликлиника №2 – официальный сайт</title>
+    <meta name="description" content="ГБУЗ АО «Городская поликлиника №2». Расписание врачей, запись на приём, услуги, контакты.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <div class="logo">
+            <img src="images/Рисунок1.jpg" alt="Логотип поликлиники">
+        </div>
+        <nav class="nav-links" id="navLinks">
+            <a href="#about">О поликлинике</a>
+            <a href="#doctors">Врачи</a>
+            <a href="#schedule">Расписание</a>
+            <a href="#services">Услуги</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#contacts">Контакты</a>
+            <a href="#vacancies">Вакансии</a>
+            <a href="#accessibility">Доступная среда</a>
+            <button class="nav-appointment" id="navAppointmentBtn">Записаться</button>
+        </nav>
+        <div class="burger" id="burger">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Городская поликлиника №2</h1>
+        <p>Современные технологии – забота о вашем здоровье</p>
+        <button class="hero-btn" id="heroBtn">Записаться на приём</button>
+    </div>
+</section>
+
+<section class="cards-row container">
+    <div class="info-card" data-link="#about">
+        <i class="fas fa-building"></i>
+        <h3>О поликлинике</h3>
+        <p>Лицензии, руководство, структура</p>
+    </div>
+    <div class="info-card" data-link="#doctors">
+        <i class="fas fa-user-md"></i>
+        <h3>Врачи</h3>
+        <p>Наши специалисты и их опыт</p>
+    </div>
+    <div class="info-card" data-link="#schedule">
+        <i class="fas fa-calendar-alt"></i>
+        <h3>Расписание</h3>
+        <p>График приёма врачей</p>
+    </div>
+</section>
+
+<main>
+    <section id="about" class="container section">
+        <h2>О поликлинике</h2>
+        <div class="about-wrap">
+            <div class="about-text">
+                <p><strong>ГБУЗ АО «Городская поликлиника №2»</strong> обслуживает население района Янго-Аул. Оказываем первичную медико-санитарную помощь, проводим профилактику, диагностику и лечение.</p>
+                <p><i class="fas fa-map-marker-alt"></i> г. Астрахань, ул. Соликамская, 8</p>
+                <p><i class="fas fa-phone"></i> (8512) 39-90-16</p>
+                <p><i class="fas fa-envelope"></i> gorpol-2@astrobl.ru</p>
+                <a href="#" class="btn-download">Скачать лицензию (PDF)</a>
+            </div>
+            <div class="about-staff">
+                <h3>Руководство</h3>
+                <p><strong>И.о. главного врача:</strong> Шелепов С.Н.</p>
+                <p><strong>Зам. по медицинской части:</strong> Иванова Е.В.</p>
+                <p><strong>Зам. по педиатрии:</strong> Петрова А.С.</p>
+                <h3>Структура</h3>
+                <p>Терапевтическое, педиатрическое, стоматология, женская консультация, профилактика, дневной стационар, диагностика.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="container section">
+        <h2>Наши врачи</h2>
+        <div class="doctors-grid" id="doctorsGrid"></div>
+    </section>
+
+    <section id="schedule" class="container section">
+        <h2><i class="fas fa-calendar-week"></i> Расписание приёмов врачей</h2>
+        <div class="filter-group" id="filterGroup">
+            <button class="filter active" data-filter="all">Все</button>
+            <button class="filter" data-filter="терапевт">Терапевты</button>
+            <button class="filter" data-filter="хирург">Хирурги</button>
+            <button class="filter" data-filter="педиатр">Педиатры</button>
+            <button class="filter" data-filter="лор">ЛОР</button>
+        </div>
+        <div class="table-wrapper">
+            <table class="schedule-table" id="scheduleTable">
+                <thead>
+                    <tr>
+                        <th>Врач</th>
+                        <th>Специальность</th>
+                        <th>Пн</th>
+                        <th>Вт</th>
+                        <th>Ср</th>
+                        <th>Чт</th>
+                        <th>Пт</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+            </table>
+        </div>
+        <div class="schedule-bottom">
+            <button class="btn-primary" id="scheduleBtn">Записаться через doctor30.ru</button>
+        </div>
+    </section>
+
+    <section id="services" class="container section">
+        <h2>Услуги</h2>
+        <div class="services-row">
+            <div class="service-card">
+                <i class="fas fa-file-invoice"></i>
+                <h3>По ОМС</h3>
+                <ul>
+                    <li>Приём терапевта, педиатра, узких специалистов</li>
+                    <li>Вакцинация</li>
+                    <li>Диспансеризация</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-credit-card"></i>
+                <h3>Платные услуги</h3>
+                <ul>
+                    <li>Консультации ведущих специалистов</li>
+                    <li>УЗИ, ЭКГ, эндоскопия</li>
+                    <li>Справки, комиссии</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="container section">
+        <h2>Отзывы пациентов</h2>
+        <div class="reviews-list" id="reviewsList"></div>
+        <div class="review-form">
+            <h3>Оставить отзыв</h3>
+            <form id="reviewForm">
+                <input type="text" id="revName" placeholder="Ваше имя" required>
+                <textarea id="revMessage" rows="3" placeholder="Ваш отзыв" required></textarea>
+                <button type="submit" class="btn-primary">Отправить</button>
+            </form>
+            <p id="formStatus"></p>
+        </div>
+    </section>
+
+    <section id="contacts" class="container section">
+        <h2>Контакты</h2>
+        <div class="contacts-row">
+            <div class="contacts-info">
+                <p><i class="fas fa-map-pin"></i> Астрахань, ул. Соликамская, 8</p>
+                <p><i class="fas fa-phone-alt"></i> (8512) 39-90-16</p>
+                <p><i class="fas fa-clock"></i> Пн–Пт 08:00–20:00, Сб 09:00–15:00</p>
+            </div>
+            <div class="map">
+                <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A1a2b3c&source=constructor" width="100%" height="250" frameborder="0"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="vacancies" class="container section">
+        <h2><i class="fas fa-briefcase"></i> Вакансии</h2>
+        <div class="vacancies-grid">
+            <div class="vacancy-card">
+                <h3>Врач-терапевт</h3>
+                <p>Опыт от 3 лет, наличие сертификата. Полный день.</p>
+                <p><i class="fas fa-ruble-sign"></i> от 50 000 ₽</p>
+            </div>
+            <div class="vacancy-card">
+                <h3>Медицинская сестра</h3>
+                <p>Диплом о среднем медицинском образовании, приветствуется опыт.</p>
+                <p><i class="fas fa-ruble-sign"></i> от 35 000 ₽</p>
+            </div>
+            <div class="vacancy-card">
+                <h3>Администратор регистратуры</h3>
+                <p>Уверенный пользователь ПК, коммуникабельность.</p>
+                <p><i class="fas fa-ruble-sign"></i> от 40 000 ₽</p>
+            </div>
+            <div class="vacancy-card">
+                <h3>Врач-педиатр</h3>
+                <p>Опыт работы с детьми, доброжелательность.</p>
+                <p><i class="fas fa-ruble-sign"></i> от 55 000 ₽</p>
+            </div>
+            <div class="vacancy-card">
+                <h3>Врач-хирург</h3>
+                <p>Стационарная и амбулаторная практика, опыт от 5 лет.</p>
+                <p><i class="fas fa-ruble-sign"></i> от 70 000 ₽</p>
+            </div>
+        </div>
+        <div class="vacancy-send">
+            <a href="mailto:kadry@pol2.astrobl.ru?subject=Резюме на вакансию" class="btn-primary"><i class="fas fa-paper-plane"></i> Отправить резюме по email</a>
+        </div>
+    </section>
+
+    <section id="accessibility" class="container section">
+        <h2><i class="fas fa-universal-access"></i> Доступная среда</h2>
+        <div class="accessibility-grid">
+            <div><i class="fas fa-wheelchair"></i> Пандусы</div>
+            <div><i class="fas fa-bell"></i> Кнопки вызова</div>
+            <div><i class="fas fa-braille"></i> Тактильные таблички</div>
+            <div><i class="fas fa-eye"></i> Маркировка для слабовидящих</div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 ГБУЗ АО «Городская поликлиника №2»</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
